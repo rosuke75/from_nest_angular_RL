@@ -2,18 +2,26 @@ import { NgModule } from '@angular/core';
 import { CommonModule } from '@angular/common';
 
 import { AuthRoutingModule } from './auth-routing-module';
-import { Login } from './components/login/login';
+import { LoginComponent } from './components/login/login';
 import { Register } from './components/register/register';
-
+import { ReactiveFormsModule } from '@angular/forms';
+import { HttpClientModule } from '@angular/common/http';
+import { AuthService } from './services/auth';
 
 @NgModule({
+
+  providers: [
+    AuthService
+  ],
   declarations: [
-    Login,
-    Register
+    Register,
   ],
   imports: [
     CommonModule,
-    AuthRoutingModule
+    AuthRoutingModule,
+    ReactiveFormsModule,
+    HttpClientModule,
+    LoginComponent
   ]
 })
 export class AuthModule { }

@@ -1,6 +1,6 @@
 import { NgModule } from '@angular/core';
 import { RouterModule, Routes } from '@angular/router';
-import { Login } from './components/login/login';
+import { LoginComponent } from './components/login/login';
 import { Register } from './components/register/register';
 
 const routes: Routes = [
@@ -11,11 +11,15 @@ const routes: Routes = [
   },
   {
     path:"login",
-    component:Login
+    component:LoginComponent
   },
   {
     path:"register",
     component:Register
+  },
+  {
+    path:"**",
+    redirectTo:"login",
   }
 
 ];
